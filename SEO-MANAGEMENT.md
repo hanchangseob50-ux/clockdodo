@@ -19,8 +19,8 @@
 ## Release checklist
 
 1. Run `node scripts/build-localized-homes.js` after changing the Korean template or translations.
-2. Confirm every language home returns HTTP 200 and has its own self-referencing canonical.
-3. Confirm every page lists itself and all alternate language URLs with `hreflang`.
+2. Run `node scripts/build-sitemap.js` after generating the localized HTML. It checks each listed page's canonical, indexability and complete HTML hreflang set before writing the sitemap.
+3. Confirm every sitemap URL returns HTTP 200 on the deployed host. Homes use `/kr/` as `x-default`, while tool guides use the matching English guide. Older `/app/` URLs redirect to the corresponding language home.
 4. Submit `https://clockdodo.com/sitemap.xml` to Google Search Console, Bing Webmaster Tools, Naver Search Advisor, and Yandex Webmaster.
 5. Request indexing for new or materially changed language URLs in each service.
 6. Check crawl errors, alternate-page reports, and selected canonical reports after recrawling.

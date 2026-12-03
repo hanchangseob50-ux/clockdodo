@@ -7,6 +7,9 @@ const { languageNames, seoText, translate } = require('./js/locale.js');
 const { featureSeoCopy } = require('./js/seo-copy.js');
 
 const origin = 'https://clockdodo.com';
+const localeSlugs = { ko: 'kr', pt: 'pt-br' };
+const homePath = code => '/' + (localeSlugs[code] || code) + '/';
+const localeCodes = new Map(Object.keys(languageNames).map(code => [homePath(code), code]));
 const types = {
   '.html': 'text/html; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -23,8 +26,7 @@ function escapeHtml(value) {
 function localizedHome(template, code) {
   const seo = seoText[code];
   const locale = languageNames[code];
-  const slug = { ko: 'kr', pt: 'pt-br' }[code] || code;
-  const guidePrefix = '/' + slug + '/';
+  const guidePrefix = homePath(code);
   const canonical = origin + guidePrefix;
   const head = template.slice(0, template.indexOf('<body>'))
     .replace(/<html lang="[^"]*">/, '<html lang="' + locale + '">')
@@ -32,7 +34,7 @@ function localizedHome(template, code) {
     .replace(/((?:name="description"|property="og:description") content=")[^"]*/g,
       (_, prefix) => prefix + escapeHtml(seo.description))
     .replace(/(property="og:title" content=")[^"]*/, (_, prefix) => prefix + escapeHtml(seo.title))
-    .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="website"><meta property="og:locale" content="' + locale + '">')
+    .replace(/<meta property="og:locale" content="[^"]*">/g, '')
     .replace(/((?:rel="canonical" href|property="og:url" content)=")[^"]*/g,
       (_, prefix) => prefix + canonical)
     .replaceAll('"url":"' + origin + '/?lang=ko"', '"url":"' + canonical + '"')
@@ -46,7 +48,16 @@ function localizedHome(template, code) {
     .replaceAll(origin + '/' + code + '/app/', canonical)
     .replaceAll(origin + '/' + code + '/', canonical)
     .replaceAll('"url":"' + origin + '/?lang=' + code + '"', '"url":"' + canonical + '"')
-    .replace(/"inLanguage":\[[^\]]*\]/, '"inLanguage":"' + locale + '"');
+    .replace(/<script type="application\/ld\+json">([^<]+)<\/script>/g, (tag, json) => {
+      const data = JSON.parse(json);
+      if (data['@type'] === 'WebSite') data.url = origin + '/';
+      else if (data['@type'] === 'WebApplication') {
+        data.name = seo.title;
+        data.url = canonical;
+        data.inLanguage = locale;
+      } else return tag;
+      return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
+    });
 
   const localizedBodyTemplate = template.slice(template.indexOf('<body>')).replace(/<section class="seo-feature-copy"[\s\S]*?<\/section>/, featureSeoCopy[code] || featureSeoCopy.en);
   const body = localizedBodyTemplate
@@ -61,6 +72,7 @@ function localizedHome(template, code) {
       const translated = translate(token, code);
       return translated === token ? token : escapeHtml(translated);
     })
+    .replace(/(<option value="[^"]+")(?: selected)+/g, '$1')
     .replace('<option value="' + code + '"', '<option value="' + code + '" selected')
     .replaceAll('href="/ko/app/"', 'href="/kr/"')
     .replaceAll('href="/pt/app/"', 'href="/pt-br/"')
@@ -72,7 +84,8 @@ function localizedHome(template, code) {
 
 async function start() {
   const korean = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
-  const homes = new Map(Object.keys(languageNames).map(code => [code, localizedHome(korean, code)]));
+  const homes = new Map(Object.entries(languageNames).map(([code, locale]) =>
+    [homePath(code), { html: localizedHome(korean, code), locale }]));
   const server = http.createServer(async (request, response) => {
     try {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -88,30 +101,27 @@ async function start() {
       }
       if (pathname === '/' || pathname === '/index.html') {
         const requested = url.searchParams.get('lang');
-        const code = homes.has(requested) ? requested : 'ko';
-        response.writeHead(301, {
-          Location: ({ ko: '/kr/', pt: '/pt-br/' }[code] || '/' + code + '/') + url.search,
-          'Content-Language': languageNames[code],
-        }).end();
+        const code = Object.hasOwn(languageNames, requested) ? requested : 'ko';
+        url.searchParams.delete('lang');
+        response.writeHead(301, { Location: homePath(code) + url.search }).end();
         return;
       }
 
-      const localeRoot = pathname.match(/^\/(kr|ko|en|ja|zh|es|fr|pt-br|pt|de|hi|ru|cs)\/$/);
-      if (localeRoot) {
-        const slug = localeRoot[1];
-        const code = ({ kr: 'ko', 'pt-br': 'pt' }[slug] || slug);
-        if (homes.has(code)) {
-          const html = homes.get(code);
-          response.writeHead(200, {
-          'Content-Type': types['.html'],
-          'Content-Language': languageNames[code],
-          }).end(request.method === 'HEAD' ? undefined : html);
-          return;
-        }
+      const legacyHome = pathname.match(/^\/([a-z-]+)(?:\/app)?(?:\/index\.html|\/)?$/);
+      const slug = legacyHome?.[1];
+      const destination = localeCodes.has('/' + slug + '/') ? '/' + slug + '/' :
+        Object.hasOwn(localeSlugs, slug) ? homePath(slug) : null;
+      if (destination && pathname !== destination) {
+        url.searchParams.delete('lang');
+        response.writeHead(301, { Location: destination + url.search }).end();
+        return;
       }
-
-      if (pathname === '/ko/' || pathname === '/pt/') {
-        response.writeHead(301, { Location: pathname === '/ko/' ? '/kr/' : '/pt-br/' }).end();
+      if (homes.has(pathname)) {
+        const { html, locale } = homes.get(pathname);
+        response.writeHead(200, {
+          'Content-Type': types['.html'],
+          'Content-Language': locale,
+        }).end(request.method === 'HEAD' ? undefined : html);
         return;
       }
 
@@ -152,7 +162,7 @@ async function start() {
   server.listen(Number(process.env.PORT || 8080));
 }
 
-module.exports = { localizedHome };
+module.exports = { homePath, localizedHome };
 
 if (require.main === module) {
   start().catch(error => {
