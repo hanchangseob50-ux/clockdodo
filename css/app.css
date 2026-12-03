@@ -31,9 +31,13 @@
 
 .guide-links-block{max-width:900px;margin:12px auto 28px;padding:18px 20px;background:#fffefa;border:1px solid #e6e7df;border-radius:10px}.guide-links-block .footer-links{margin-top:8px}.footer-guide-label{display:block;margin-top:14px;color:#66716a;font-size:14px;font-weight:700;letter-spacing:.2px}.guide-links-block .footer-links{gap:6px 12px}.guide-links-block .footer-links a{font-size:15px;line-height:1.5}
 /* Feature shortcuts: the arrow is a real link, not decoration. */
+.tool-entry .tile{height:100%;grid-template-columns:43px minmax(0,1fr);grid-template-rows:auto auto;align-content:center}
+.tool-entry .tile b,.tool-entry .tile small{grid-column:2;overflow-wrap:anywhere}
+.tool-entry .tile b{grid-row:1}
+.tool-entry .tile small{grid-row:2}
 .tool-entry .tile:after{content:none}
-.tool-link{position:absolute;right:7px;top:50%;z-index:3;display:grid;place-items:center;width:28px;height:28px;border:1px solid #cbd8ce;border-radius:50%;background:#fffefa;color:#285c4a;text-decoration:none;font-size:15px;line-height:1;transform:translateY(-50%);transition:background .18s ease,transform .18s ease}
-.tool-link:hover,.tool-link:focus-visible{background:#e9f1e9;transform:translateY(-50%) scale(1.08);outline:none}
+.tool-link{position:absolute;right:6px;bottom:7px;z-index:3;display:grid;place-items:center;width:28px;height:28px;border:1px solid #cbd8ce;border-radius:50%;background:#fffefa;color:#285c4a;text-decoration:none;font-size:15px;line-height:1;transition:background .18s ease,transform .18s ease}
+.tool-link:hover,.tool-link:focus-visible{background:#e9f1e9;transform:scale(1.08);outline:none}
 .seo-feature-copy{max-width:900px;margin:36px auto 42px;padding:24px 0;border-top:1px solid #d4d7d1}
 .seo-feature-copy h2{margin:0 0 22px;font-size:clamp(21px,3vw,28px);letter-spacing:-.7px}
 .seo-feature-copy article{padding:17px 0;border-bottom:1px solid #e6e7df}
