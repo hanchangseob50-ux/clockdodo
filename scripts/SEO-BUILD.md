@@ -11,6 +11,12 @@ Each tool page uses the existing `js/app.js` implementation. Clock and alarm
 pages use the device time zone. Keep the canonical URL and reciprocal
 language links on each page when editing its copy.
 
+Run `node scripts/check-seo.js` after building to check the local HTTP server,
+legacy redirects, missing pages, and every sitemap URL's canonical and robots
+metadata. The server redirects `www.clockdodo.com` to the canonical host.
+Configure HTTPS and preserve the original Host header at the reverse proxy,
+or configure the equivalent permanent redirect at the edge.
+
 After publishing, inspect representative URLs in Search Console and compare
 clicks, impressions and position by page and query. The build does not
 measure rankings or submit URLs to Google.
