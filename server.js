@@ -99,8 +99,19 @@ async function start() {
         response.writeHead(400).end();
         return;
       }
+      // Consolidate the public host before resolving any language or file aliases.
+      if (/^www\.clockdodo\.com(?::\d+)?$/i.test(request.headers.host || '')) {
+        response.writeHead(301, { Location: origin + url.pathname + url.search }).end();
+        return;
+      }
+      // Directory index files are aliases of their directory URLs.
+      if (pathname.endsWith('/index.html') && pathname !== '/index.html') {
+        response.writeHead(301, { Location: url.pathname.slice(0, -'index.html'.length) + url.search }).end();
+        return;
+      }
       if (pathname === '/' || pathname === '/index.html') {
-        const requested = url.searchParams.get('lang');
+        const rawLanguage = url.searchParams.get('lang');
+        const requested = { 'pt-br': 'pt', 'ko-kr': 'ko', kr: 'ko' }[rawLanguage] || rawLanguage;
         const code = Object.hasOwn(languageNames, requested) ? requested : 'ko';
         url.searchParams.delete('lang');
         response.writeHead(301, { Location: homePath(code) + url.search }).end();
@@ -116,18 +127,25 @@ async function start() {
         response.writeHead(301, { Location: destination + url.search }).end();
         return;
       }
+      const koreanFeature = pathname.match(/^\/(?:kr|ko)\/(online-clock|digital-clock|analog-clock|flip-clock|online-alarm-clock|countdown-timer|stopwatch-online|world-clock|time-zone-converter|pomodoro-timer|date-countdown)\/$/);
+      if (koreanFeature) {
+        response.writeHead(301, { Location: '/' + koreanFeature[1] + '/' + url.search }).end();
+        return;
+      }
+      // Explicit language paths take precedence over obsolete query aliases.
+      if (url.searchParams.has('lang') && (
+        homes.has(pathname) || /^\/(?:[a-z-]+\/)?(?:online-clock|digital-clock|analog-clock|flip-clock|online-alarm-clock|countdown-timer|stopwatch-online|world-clock|time-zone-converter|pomodoro-timer|date-countdown)\/$/.test(pathname)
+      )) {
+        url.searchParams.delete('lang');
+        response.writeHead(301, { Location: url.pathname + url.search }).end();
+        return;
+      }
       if (homes.has(pathname)) {
         const { html, locale } = homes.get(pathname);
         response.writeHead(200, {
           'Content-Type': types['.html'],
           'Content-Language': locale,
         }).end(request.method === 'HEAD' ? undefined : html);
-        return;
-      }
-
-      const koreanFeature = pathname.match(/^\/(?:kr|ko)\/(online-clock|digital-clock|analog-clock|flip-clock|online-alarm-clock|countdown-timer|stopwatch-online|world-clock|pomodoro-timer|date-countdown)\/$/);
-      if (koreanFeature) {
-        response.writeHead(301, { Location: '/' + koreanFeature[1] + '/' }).end();
         return;
       }
 
@@ -160,9 +178,10 @@ async function start() {
     }
   });
   server.listen(Number(process.env.PORT || 8080));
+  return server;
 }
 
-module.exports = { homePath, localizedHome };
+module.exports = { homePath, localizedHome, start };
 
 if (require.main === module) {
   start().catch(error => {

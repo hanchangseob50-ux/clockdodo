@@ -30,6 +30,7 @@ Object.assign(extraTranslations, {
   '전체 화면 시계 스타일': { es: 'Estilos de reloj en pantalla completa' },
 });
 const exactLabels = new Map([
+  ["실시간 현지 시각", {"en":"Live local time","ja":"現在の現地時刻","zh":"实时当地时间","es":"Hora local en directo","fr":"Heure locale en direct","pt":"Hora local em tempo real","de":"Aktuelle Ortszeit","hi":"वर्तमान स्थानीय समय","ru":"Текущее местное время"}],
   ["도구 안내", {"en": "English tool guides", "ja": "ツールガイド", "zh": "工具指南", "es": "Guías de herramientas", "fr": "Guides des outils", "pt": "Guias das ferramentas", "de": "Tool-Ratgeber", "hi": "टूल गाइड", "ru": "Руководства по инструментам"}],
   ["온라인 알람 시계", {"en": "Online Alarm Clock", "ja": "オンライン目覚まし時計", "zh": "在线闹钟", "es": "Despertador online", "fr": "Réveil en ligne", "pt": "Despertador online", "de": "Online-Wecker", "hi": "ऑनलाइन अलार्म घड़ी", "ru": "Онлайн-будильник"}],
   ["카운트다운 타이머", {"en": "Countdown Timer", "ja": "カウントダウンタイマー", "zh": "倒计时器", "es": "Temporizador de cuenta atrás", "fr": "Minuteur compte à rebours", "pt": "Temporizador de contagem regressiva", "de": "Countdown-Timer", "hi": "काउंटडाउन टाइमर", "ru": "Таймер обратного отсчёта"}],
@@ -51,6 +52,7 @@ const exactLabels = new Map([
   ["QUICK ACCESS", {"en": "Quick access", "ja": "クイックアクセス", "zh": "快速访问", "es": "Acceso rápido", "fr": "Accès rapide", "pt": "Acesso rápido", "de": "Schnellzugriff", "hi": "त्वरित पहुँच", "ru": "Быстрый доступ", "ko": "빠른 접근"}],
 ]);
 const czechLabels = new Map([
+  ["실시간 현지 시각", "Aktuální místní čas"],
   ["ClockDodo.com — 온라인 시계와 시간 도구", "ClockDodo.com — online hodiny a nástroje pro měření času"],
   ["언어 선택", "Výběr jazyka"],
   ["복잡한 시간 관리 대신", "Méně času plánováním"],
