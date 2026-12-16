@@ -79,11 +79,12 @@ function localizedHome(template, code) {
     .replace(new RegExp('href="/' + code + '/app/"', 'g'), 'href="' + canonical.replace(origin, '') + '"')
     .replace(/(id="toolGuideLinks"[^>]*>)([\s\S]*?)(<\/nav>)/,
       (_, start, links, end) => start + links.replaceAll('href="/', 'href="' + (code === 'ko' ? '/' : guidePrefix)) + end);
-  const guideLabels = code === 'ko' ? ['시간 가이드', '사용 가이드'] : ['Time guides', 'User guide'];
+  const guideLabels = {"ko":"시간 가이드","en":"Time guides","ja":"時間ガイド（英語）","zh":"时间指南（英语）","es":"Guías de tiempo (inglés)","fr":"Guides sur le temps (anglais)","pt":"Guias de tempo (inglês)","de":"Zeitratgeber (Englisch)","hi":"समय संबंधी मार्गदर्शिका (अंग्रेज़ी)","ru":"Руководства по времени (на английском)","cs":"Průvodce časem (anglicky)"};
   const guidePath = code === 'ko' ? '/learn/' : '/en/learn/';
-  const guideLinks = '<a class="hero-guide-link" href="' + guidePath + '">' + guideLabels[0] + '</a><a class="hero-guide-link hero-guide-manual" href="/guide.html">' + guideLabels[1] + '</a>';
+  const guideLinks = '<a class="hero-guide-link" href="' + guidePath + '">' + escapeHtml(guideLabels[code]) + '</a>' +
+    (code === 'ko' || code === 'en' ? '<a class="hero-guide-link hero-guide-manual" href="/guide.html">' + (code === 'ko' ? '사용 가이드' : 'User guide (Korean)') + '</a>' : '');
   const linkedBody = body
-    .replace(/(<div class="hero-copy">[\s\S]*?<\/p>)/, (_, intro) => intro + guideLinks)
+    .replace(/(?:<a class="hero-guide-link(?: hero-guide-manual)?"[^>]*>[\s\S]*?<\/a>)+/, () => guideLinks)
     .replace(/<div class="ad-slot" aria-label="[^"]*"><span>[^<]*<\/span><small>[^<]*<\/small><\/div>/g, '');
   return head + linkedBody;
 }
