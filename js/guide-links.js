@@ -4,4 +4,10 @@ const guideHref=lang==="ko"?"/learn/":"/en/learn/";
 const guideLabel=guideLabels[lang]||guideLabels.en;
 const navLink=document.createElement("a");navLink.href=guideHref;navLink.textContent=guideLabel;nav.appendChild(navLink);
 const hero=document.querySelector(".hero-copy");if(hero&&!hero.querySelector(".hero-guide-link")){const link=document.createElement("a");link.className="hero-guide-link";link.href=guideHref;link.textContent=guideLabel;hero.appendChild(link);}
+
+if(lang==="ko"||lang==="en"){
+ const manualLabel=lang==="ko"?"사용 가이드":"User guide (Korean)";
+ const manualNav=document.createElement("a");manualNav.href="/guide.html";manualNav.textContent=manualLabel;nav.appendChild(manualNav);
+ const hero=document.querySelector(".hero-copy");if(hero&&!hero.querySelector(".hero-guide-manual")){const manual=document.createElement("a");manual.className="hero-guide-link hero-guide-manual";manual.href="/guide.html";manual.textContent=manualLabel;hero.appendChild(manual);}
+}
 })();
