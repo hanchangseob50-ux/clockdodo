@@ -14,5 +14,5 @@
 }
 
 /* Link to the editorial time guides from the home introduction. */
-.hero-guide-link{display:inline-block;margin-top:12px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hero-guide-link{font-size:calc(1em + 5px);display:inline-block;margin-top:12px;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .hero-guide-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
