@@ -18,3 +18,6 @@
 .hero-guide-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 .hero-guide-manual{margin-inline-start:16px}
+
+/* Hide the empty ad placeholder until an ad is present. */
+.ad-slot:has(> small):not(:has(.adsbygoogle, iframe)){display:none!important}
