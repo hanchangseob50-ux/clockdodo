@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://clockdodo.com/sitemap.xml
 Sitemap: https://clockdodo.com/learn-sitemap.xml
+Sitemap: https://clockdodo.com/localized-content-sitemap.xml

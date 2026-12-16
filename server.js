@@ -5,6 +5,8 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const { languageNames, seoText, translate } = require('./js/locale.js');
 const { featureSeoCopy } = require('./js/seo-copy.js');
+const { rewriteLinks, contentPath, timeGuides } = require('./js/localized-navigation.js');
+const localizedContent = require('./content/localized-content.json');
 
 const origin = 'https://clockdodo.com';
 const localeSlugs = { ko: 'kr', pt: 'pt-br' };
@@ -79,20 +81,23 @@ function localizedHome(template, code) {
     .replace(new RegExp('href="/' + code + '/app/"', 'g'), 'href="' + canonical.replace(origin, '') + '"')
     .replace(/(id="toolGuideLinks"[^>]*>)([\s\S]*?)(<\/nav>)/,
       (_, start, links, end) => start + links.replaceAll('href="/', 'href="' + (code === 'ko' ? '/' : guidePrefix)) + end);
-  const guideLabels = {"ko":"시간 가이드","en":"Time guides","ja":"時間ガイド（英語）","zh":"时间指南（英语）","es":"Guías de tiempo (inglés)","fr":"Guides sur le temps (anglais)","pt":"Guias de tempo (inglês)","de":"Zeitratgeber (Englisch)","hi":"समय संबंधी मार्गदर्शिका (अंग्रेज़ी)","ru":"Руководства по времени (на английском)","cs":"Průvodce časem (anglicky)"};
-  const guidePath = code === 'ko' ? '/learn/' : '/en/learn/';
-  const guideLinks = '<a class="hero-guide-link" href="' + guidePath + '">' + escapeHtml(guideLabels[code]) + '</a>' +
-    (code === 'ko' || code === 'en' ? '<a class="hero-guide-link hero-guide-manual" href="/guide.html">' + (code === 'ko' ? '사용 가이드' : 'User guide (Korean)') + '</a>' : '');
+  const navCode = code === 'pt' ? 'pt-br' : code;
+  const guideLinks = '<a class="hero-guide-link" href="' + contentPath(navCode,'learn') + '">' + escapeHtml(timeGuides[navCode]) + '</a>' +
+    '<a class="hero-guide-link hero-guide-manual" href="' + contentPath(navCode,'guide') + '">' +
+    escapeHtml(code === 'ko' ? '사용 가이드' : localizedContent[navCode].labels[2]) + '</a>';
   const linkedBody = body
     .replace(/(?:<a class="hero-guide-link(?: hero-guide-manual)?"[^>]*>[\s\S]*?<\/a>)+/, () => guideLinks)
     .replace(/<div class="ad-slot" aria-label="[^"]*"><span>[^<]*<\/span><small>[^<]*<\/small><\/div>/g, '');
-  return head + linkedBody;
+  return head + rewriteLinks(linkedBody, navCode);
 }
 
 async function start() {
   const korean = await fs.readFile(path.join(__dirname, 'index.html'), 'utf8');
-  const homes = new Map(Object.entries(languageNames).map(([code, locale]) =>
-    [homePath(code), { html: localizedHome(korean, code), locale }]));
+  const homes = new Map(await Promise.all(Object.entries(languageNames).map(async ([code, locale]) => {
+    const directory = homePath(code).replace(/^\/|\/$/g, '');
+    const html = await fs.readFile(path.join(__dirname, directory, 'index.html'), 'utf8');
+    return [homePath(code), { html, locale }];
+  })));
   const server = http.createServer(async (request, response) => {
     try {
       if (request.method !== 'GET' && request.method !== 'HEAD') {

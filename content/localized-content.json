@@ -1,0 +1,482 @@
+{
+  "en": {
+    "labels": [
+      "Home",
+      "About",
+      "User guide",
+      "Privacy policy",
+      "Terms of use",
+      "Contact",
+      "Operator",
+      "Browser storage",
+      "Advertising and cookies",
+      "Retention and deletion",
+      "Policy changes",
+      "Use of service",
+      "Time and alerts",
+      "Acceptable use",
+      "Rights and liability",
+      "Questions",
+      "Browser clock accuracy",
+      "Time zones and daylight saving",
+      "Browser alarms and timers",
+      "Steps",
+      "Keep in mind"
+    ],
+    "privacy": [
+      "ClockDodo handles information needed for site features and explains the use of advertising data here.",
+      "Language, favorites, alarms, world clock cities, clock display and timer preferences may be stored in localStorage in your browser. These settings are not sent to the ClockDodo server.",
+      "When Google AdSense or other third-party ads are enabled, Google and its partners may use cookies or similar technologies based on visits to this or other sites. See Google’s advertising technologies and ad settings links below. Consent requirements apply where relevant.",
+      "Clear this site’s browser storage to remove locally saved settings. If third-party advertising or analytics is enabled, the provider’s retention rules may also apply.",
+      "We update this policy when site features, advertising or applicable requirements change. External sites have their own policies."
+    ],
+    "terms": [
+      "ClockDodo provides online clocks, alarms, timers, stopwatches and world clocks for everyday use. Features may change.",
+      "Displayed time depends on the device and browser time-zone data. Alerts require the page to remain open and may be delayed. Do not use them as the sole reference for safety, medical, transport or critical work schedules.",
+      "Do not disrupt the service or infringe others’ rights.",
+      "Original design and content belong to the operator unless stated otherwise. Continuous availability and error-free operation are not guaranteed. Liability is limited to the extent permitted by law."
+    ],
+    "about": [
+      "ClockDodo provides free tools to check time, plan events and focus. The main clock uses your device time zone.",
+      "Alarms and settings are stored in your browser. See the guides for how the tools work and their limitations."
+    ],
+    "contact": "Send errors, suggestions or privacy requests by email. Include only the information needed to respond.",
+    "guides": [
+      "Your clock reads the device’s time. If it looks wrong, check the operating system’s date, time zone and automatic time synchronization. Compare the same time zone with an official time source. Seconds on screen do not measure accuracy.",
+      "For a call at 09:00 in Seoul on January 15, 2026, New York is at 19:00 on January 14. On July 15 the same Seoul time is 20:00 the previous day. Enter the actual date in the converter and include both dates in the invitation. A local time may occur twice or not at all during a clock change.",
+      "Keep the tab open, check sound and try a short test alarm before relying on it. A sleeping device or suspended tab can delay alerts. Use an operating system alarm as backup for important appointments."
+    ]
+  },
+  "ja": {
+    "labels": [
+      "ホーム",
+      "サイトについて",
+      "利用ガイド",
+      "プライバシーポリシー",
+      "利用規約",
+      "お問い合わせ",
+      "運営者",
+      "ブラウザー内の保存",
+      "広告とCookie",
+      "保存期間と削除",
+      "ポリシーの変更",
+      "サービスの利用",
+      "時刻と通知",
+      "禁止事項",
+      "権利と責任",
+      "お問い合わせ",
+      "ブラウザー時計の精度",
+      "時差と夏時間",
+      "ブラウザーのアラームとタイマー",
+      "手順",
+      "注意点"
+    ],
+    "privacy": [
+      "ClockDodoはサイト機能に必要な情報を取り扱い、広告データの利用についてここで説明します。",
+      "言語、お気に入り、アラーム、世界時計の都市、表示とタイマーの設定はブラウザーのlocalStorageに保存される場合があります。これらの設定はClockDodoのサーバーに送信されません。",
+      "Google AdSenseなどの第三者広告を有効にすると、Googleと提携先は本サイトや他サイトへの訪問に基づきCookieなどを使用する場合があります。下記の広告技術と広告設定の案内をご覧ください。必要な場合は同意を取得します。",
+      "サイトのブラウザー保存データを消去すると設定を削除できます。第三者の広告や分析を有効にした場合、その事業者の保存規則も適用される場合があります。",
+      "機能、広告、適用要件が変わった際に本方針を更新します。外部サイトには独自の方針があります。"
+    ],
+    "terms": [
+      "ClockDodoは日常利用向けにオンライン時計、アラーム、タイマー、ストップウォッチ、世界時計を提供します。機能は変更される場合があります。",
+      "表示時刻は端末とブラウザーの時間帯データに依存します。通知にはページを開いておく必要があり、遅れる場合があります。安全、医療、交通、重要業務の唯一の基準にしないでください。",
+      "サービスの妨害や他者の権利侵害を禁止します。",
+      "別途記載がない限り、独自のデザインと内容は運営者に帰属します。継続稼働や無誤動作は保証せず、責任は法律で認められる範囲に限られます。"
+    ],
+    "about": [
+      "ClockDodoは時刻確認、予定管理、集中を助ける無料ツールを提供します。メイン時計は端末の時間帯を使用します。",
+      "アラームや設定はブラウザーに保存されます。動作と制限はガイドをご覧ください。"
+    ],
+    "contact": "不具合、提案、個人情報に関する依頼はメールでお送りください。返信に必要な情報だけを記載してください。",
+    "guides": [
+      "時計は端末の時刻を表示します。ずれている場合はOSの日付、時間帯、自動時刻同期を確認し、同じ時間帯の公式時刻と比較してください。秒表示だけでは精度を測定できません。",
+      "2026年1月15日ソウル9時の会議はニューヨークでは1月14日19時です。7月15日なら前日20時です。実際の日付で変換し、招待には両方の日付を記載してください。時計の変更時には現地時刻が重複したり存在しなかったりします。",
+      "タブを開いたまま音量を確認し、短いテストアラームを試してください。端末のスリープやタブの停止で通知が遅れる場合があります。重要な予定には端末のアラームも設定してください。"
+    ]
+  },
+  "zh": {
+    "labels": [
+      "首页",
+      "关于我们",
+      "使用指南",
+      "隐私政策",
+      "使用条款",
+      "联系我们",
+      "运营者",
+      "浏览器存储",
+      "广告与 Cookie",
+      "保留与删除",
+      "政策变更",
+      "服务使用",
+      "时间与提醒",
+      "允许的使用方式",
+      "权利与责任",
+      "问题咨询",
+      "浏览器时钟精度",
+      "时区与夏令时",
+      "浏览器闹钟和计时器",
+      "步骤",
+      "注意事项"
+    ],
+    "privacy": [
+      "ClockDodo 处理网站功能所需的信息，并在此说明广告数据的使用。",
+      "语言、收藏、闹钟、世界时钟城市、显示和计时器设置可能保存在浏览器的 localStorage 中。这些设置不会发送到 ClockDodo 服务器。",
+      "启用 Google AdSense 等第三方广告时，Google 及其合作伙伴可能根据对本网站或其他网站的访问使用 Cookie 或类似技术。请查看下方的广告技术和广告设置链接。在适用时需要取得同意。",
+      "清除本网站的浏览器存储即可删除本地设置。启用第三方广告或分析时，服务商的保留规则也可能适用。",
+      "网站功能、广告或适用要求变化时，我们会更新本政策。外部网站有各自的政策。"
+    ],
+    "terms": [
+      "ClockDodo 提供日常使用的在线时钟、闹钟、计时器、秒表和世界时钟。功能可能变更。",
+      "显示时间取决于设备和浏览器的时区数据。提醒需要保持页面打开，且可能延迟。安全、医疗、交通或重要工作安排不应仅依赖这些提醒。",
+      "请勿干扰服务或侵犯他人权利。",
+      "除另有说明外，原创设计和内容归运营者所有。我们不保证持续可用或无错误运行，责任以法律允许的范围为限。"
+    ],
+    "about": [
+      "ClockDodo 提供免费工具，帮助查看时间、规划活动和专注工作。主时钟使用设备的时区。",
+      "闹钟和设置保存在浏览器中。请阅读指南了解功能及限制。"
+    ],
+    "contact": "如需报告错误、提出建议或咨询隐私问题，请发送电子邮件，仅提供回复所需的信息。",
+    "guides": [
+      "时钟显示设备时间。如果不准确，请检查系统日期、时区和自动时间同步，并与同一时区的官方时间比较。显示秒数并不能测量精度。",
+      "2026年1月15日首尔9时对应纽约1月14日19时。7月15日首尔9时对应前一天20时。请按实际日期转换，并在邀请中写明两地日期。调钟时某些当地时间可能重复或不存在。",
+      "保持标签页打开，检查声音并先试设一个短时间闹钟。设备休眠或标签页暂停可能导致提醒延迟。重要事项请同时使用系统闹钟。"
+    ]
+  },
+  "es": {
+    "labels": [
+      "Inicio",
+      "Acerca de",
+      "Guía de uso",
+      "Política de privacidad",
+      "Términos de uso",
+      "Contacto",
+      "Operador",
+      "Almacenamiento del navegador",
+      "Publicidad y cookies",
+      "Conservación y eliminación",
+      "Cambios en la política",
+      "Uso del servicio",
+      "Hora y avisos",
+      "Uso permitido",
+      "Derechos y responsabilidad",
+      "Consultas",
+      "Precisión del reloj del navegador",
+      "Zonas horarias y horario de verano",
+      "Alarmas y temporizadores del navegador",
+      "Pasos",
+      "Ten en cuenta"
+    ],
+    "privacy": [
+      "ClockDodo trata la información necesaria para sus funciones y explica aquí el uso de datos publicitarios.",
+      "El idioma, favoritos, alarmas, ciudades, pantalla y temporizadores pueden guardarse en localStorage del navegador. Estos ajustes no se envían al servidor de ClockDodo.",
+      "Al activar anuncios de Google AdSense u otros terceros, Google y sus socios pueden usar cookies o tecnologías similares según las visitas a este u otros sitios. Consulta los enlaces de tecnología publicitaria y configuración de anuncios. Se requiere consentimiento cuando corresponda.",
+      "Borra los datos del sitio en el navegador para eliminar los ajustes locales. Si se activa publicidad o análisis de terceros, también pueden aplicarse sus reglas de conservación.",
+      "Actualizamos esta política cuando cambian las funciones, la publicidad o los requisitos aplicables. Los sitios externos tienen sus propias políticas."
+    ],
+    "terms": [
+      "ClockDodo ofrece relojes, alarmas, temporizadores, cronómetros y relojes mundiales para el uso diario. Las funciones pueden cambiar.",
+      "La hora depende del dispositivo y de los datos de zona horaria del navegador. Los avisos requieren mantener abierta la página y pueden retrasarse. No los uses como única referencia para seguridad, medicina, transporte o tareas críticas.",
+      "No interrumpas el servicio ni infrinjas derechos ajenos.",
+      "Salvo indicación contraria, el diseño y contenido originales pertenecen al operador. No se garantiza disponibilidad continua ni ausencia de errores. La responsabilidad se limita según la ley aplicable."
+    ],
+    "about": [
+      "ClockDodo ofrece herramientas gratuitas para consultar la hora, planificar y concentrarse. El reloj principal usa la zona del dispositivo.",
+      "Las alarmas y preferencias se guardan en el navegador. Las guías explican su funcionamiento y limitaciones."
+    ],
+    "contact": "Envía errores, sugerencias o solicitudes de privacidad por correo. Incluye solo la información necesaria para responder.",
+    "guides": [
+      "El reloj muestra la hora del dispositivo. Si parece incorrecta, revisa la fecha, zona horaria y sincronización automática del sistema. Compara la misma zona con una fuente oficial. Mostrar segundos no mide la precisión.",
+      "Una llamada a las 09:00 del 15 de enero de 2026 en Seúl corresponde a las 19:00 del 14 en Nueva York. El 15 de julio corresponde a las 20:00 del día anterior. Convierte la fecha real e indica ambas fechas en la invitación. Al cambiar la hora, una hora local puede repetirse o no existir.",
+      "Mantén abierta la pestaña, comprueba el sonido y prueba una alarma breve. El reposo o una pestaña suspendida pueden retrasar los avisos. Para citas importantes, configura también una alarma del sistema."
+    ]
+  },
+  "fr": {
+    "labels": [
+      "Accueil",
+      "À propos",
+      "Guide d’utilisation",
+      "Politique de confidentialité",
+      "Conditions d’utilisation",
+      "Contact",
+      "Exploitant",
+      "Stockage du navigateur",
+      "Publicité et cookies",
+      "Conservation et suppression",
+      "Modifications",
+      "Utilisation du service",
+      "Heure et alertes",
+      "Utilisation autorisée",
+      "Droits et responsabilité",
+      "Questions",
+      "Précision de l’horloge du navigateur",
+      "Fuseaux horaires et heure d’été",
+      "Alarmes et minuteurs du navigateur",
+      "Étapes",
+      "À retenir"
+    ],
+    "privacy": [
+      "ClockDodo traite les informations nécessaires aux fonctions du site et explique ici l’utilisation des données publicitaires.",
+      "La langue, les favoris, alarmes, villes, affichages et réglages des minuteurs peuvent être enregistrés dans localStorage. Ces réglages ne sont pas envoyés au serveur ClockDodo.",
+      "Si des publicités Google AdSense ou tierces sont activées, Google et ses partenaires peuvent utiliser des cookies ou technologies similaires selon les visites sur ce site ou d’autres sites. Consultez les liens ci-dessous sur la publicité et ses paramètres. Le consentement est requis lorsqu’il s’applique.",
+      "Effacez les données du site dans le navigateur pour supprimer les réglages locaux. Si la publicité ou l’analyse tierce est activée, les règles de conservation du fournisseur peuvent aussi s’appliquer.",
+      "Nous actualisons cette politique lorsque les fonctions, la publicité ou les exigences changent. Les sites externes ont leurs propres politiques."
+    ],
+    "terms": [
+      "ClockDodo propose des horloges, alarmes, minuteurs, chronomètres et horloges mondiales pour un usage quotidien. Les fonctions peuvent évoluer.",
+      "L’heure dépend de l’appareil et des données de fuseau du navigateur. Les alertes nécessitent une page ouverte et peuvent être retardées. Ne les utilisez pas comme seule référence pour la sécurité, la médecine, les transports ou un travail critique.",
+      "Ne perturbez pas le service et ne portez pas atteinte aux droits d’autrui.",
+      "Sauf indication contraire, les créations originales appartiennent à l’exploitant. La disponibilité continue et l’absence d’erreurs ne sont pas garanties. La responsabilité est limitée dans la mesure autorisée par la loi."
+    ],
+    "about": [
+      "ClockDodo propose des outils gratuits pour lire l’heure, planifier et se concentrer. L’horloge principale utilise le fuseau de l’appareil.",
+      "Les alarmes et réglages sont enregistrés dans le navigateur. Les guides expliquent leur fonctionnement et leurs limites."
+    ],
+    "contact": "Envoyez les erreurs, suggestions ou demandes de confidentialité par courriel. Indiquez seulement les informations nécessaires à la réponse.",
+    "guides": [
+      "L’horloge affiche l’heure de l’appareil. En cas d’écart, vérifiez la date, le fuseau et la synchronisation automatique du système. Comparez le même fuseau à une source officielle. Les secondes affichées ne mesurent pas la précision.",
+      "Un appel à 9 h à Séoul le 15 janvier 2026 correspond à 19 h le 14 janvier à New York. Le 15 juillet, il correspond à 20 h la veille. Convertissez la date réelle et indiquez les deux dates dans l’invitation. Une heure locale peut se répéter ou disparaître lors d’un changement d’heure.",
+      "Gardez l’onglet ouvert, vérifiez le son et testez une alarme courte. La veille ou la suspension de l’onglet peut retarder les alertes. Prévoyez aussi une alarme système pour les rendez-vous importants."
+    ]
+  },
+  "pt-br": {
+    "labels": [
+      "Início",
+      "Sobre",
+      "Guia de uso",
+      "Política de privacidade",
+      "Termos de uso",
+      "Contato",
+      "Operador",
+      "Armazenamento no navegador",
+      "Publicidade e cookies",
+      "Retenção e exclusão",
+      "Alterações na política",
+      "Uso do serviço",
+      "Horário e alertas",
+      "Uso permitido",
+      "Direitos e responsabilidade",
+      "Dúvidas",
+      "Precisão do relógio do navegador",
+      "Fusos e horário de verão",
+      "Alarmes e temporizadores do navegador",
+      "Etapas",
+      "Atenção"
+    ],
+    "privacy": [
+      "O ClockDodo trata informações necessárias às funções do site e explica aqui o uso de dados de publicidade.",
+      "Idioma, favoritos, alarmes, cidades, exibição e ajustes de temporizadores podem ser salvos no localStorage do navegador. Esses ajustes não são enviados ao servidor ClockDodo.",
+      "Quando anúncios do Google AdSense ou de terceiros são ativados, o Google e seus parceiros podem usar cookies ou tecnologias semelhantes com base em visitas a este ou a outros sites. Consulte os links de tecnologia e configurações de anúncios. O consentimento é necessário quando aplicável.",
+      "Limpe os dados do site no navegador para excluir os ajustes locais. Se publicidade ou análise de terceiros for ativada, as regras de retenção do fornecedor também poderão se aplicar.",
+      "Atualizamos esta política quando funções, publicidade ou requisitos mudam. Sites externos têm suas próprias políticas."
+    ],
+    "terms": [
+      "O ClockDodo oferece relógios, alarmes, temporizadores, cronômetros e relógios mundiais para uso diário. As funções podem mudar.",
+      "O horário depende do dispositivo e dos dados de fuso do navegador. Os alertas exigem a página aberta e podem atrasar. Não os use como única referência para segurança, saúde, transporte ou trabalho crítico.",
+      "Não interrompa o serviço nem infrinja direitos de terceiros.",
+      "Salvo indicação contrária, o design e conteúdo originais pertencem ao operador. Não há garantia de disponibilidade contínua ou ausência de erros. A responsabilidade é limitada conforme a lei."
+    ],
+    "about": [
+      "O ClockDodo oferece ferramentas gratuitas para ver as horas, planejar e se concentrar. O relógio principal usa o fuso do dispositivo.",
+      "Alarmes e preferências ficam no navegador. Os guias explicam o funcionamento e as limitações."
+    ],
+    "contact": "Envie erros, sugestões ou solicitações de privacidade por e-mail. Inclua apenas as informações necessárias para responder.",
+    "guides": [
+      "O relógio mostra a hora do dispositivo. Se estiver errada, confira a data, o fuso e a sincronização automática do sistema. Compare o mesmo fuso com uma fonte oficial. Mostrar segundos não mede a precisão.",
+      "Uma chamada às 9h de 15 de janeiro de 2026 em Seul corresponde às 19h de 14 de janeiro em Nova York. Em 15 de julho, corresponde às 20h do dia anterior. Converta a data real e informe ambas as datas no convite. Uma hora local pode se repetir ou não existir na mudança de horário.",
+      "Mantenha a aba aberta, confira o som e teste um alarme curto. A suspensão do dispositivo ou da aba pode atrasar alertas. Para compromissos importantes, configure também um alarme do sistema."
+    ]
+  },
+  "de": {
+    "labels": [
+      "Startseite",
+      "Über uns",
+      "Benutzerhandbuch",
+      "Datenschutzerklärung",
+      "Nutzungsbedingungen",
+      "Kontakt",
+      "Betreiber",
+      "Browserspeicher",
+      "Werbung und Cookies",
+      "Speicherung und Löschung",
+      "Änderungen",
+      "Nutzung des Dienstes",
+      "Zeit und Benachrichtigungen",
+      "Zulässige Nutzung",
+      "Rechte und Haftung",
+      "Fragen",
+      "Genauigkeit der Browseruhr",
+      "Zeitzonen und Sommerzeit",
+      "Browseralarme und Timer",
+      "Schritte",
+      "Hinweis"
+    ],
+    "privacy": [
+      "ClockDodo verarbeitet die für die Website-Funktionen benötigten Informationen und erläutert hier die Nutzung von Werbedaten.",
+      "Sprache, Favoriten, Alarme, Städte, Anzeige und Timer-Einstellungen können im localStorage des Browsers gespeichert werden. Diese Einstellungen werden nicht an den ClockDodo-Server gesendet.",
+      "Bei aktivierter Werbung von Google AdSense oder Dritten können Google und Partner Cookies oder ähnliche Technologien anhand von Besuchen dieser oder anderer Websites verwenden. Beachten Sie die Links zu Werbetechnologien und Einstellungen. Soweit erforderlich, ist eine Einwilligung nötig.",
+      "Löschen Sie die Websitedaten im Browser, um lokale Einstellungen zu entfernen. Bei Werbung oder Analyse durch Dritte können deren Aufbewahrungsregeln gelten.",
+      "Wir aktualisieren diese Erklärung bei Änderungen an Funktionen, Werbung oder Anforderungen. Externe Websites haben eigene Richtlinien."
+    ],
+    "terms": [
+      "ClockDodo bietet Uhren, Alarme, Timer, Stoppuhren und Weltuhren für den Alltag. Funktionen können sich ändern.",
+      "Die Zeit hängt vom Gerät und den Zeitzonendaten des Browsers ab. Alarme benötigen eine offene Seite und können sich verzögern. Nutzen Sie sie für Sicherheit, Medizin, Verkehr oder kritische Arbeit nicht als einzige Grundlage.",
+      "Stören Sie den Dienst nicht und verletzen Sie keine Rechte anderer.",
+      "Sofern nicht anders angegeben, gehören Originaldesign und Inhalte dem Betreiber. Dauerhafte Verfügbarkeit und fehlerfreier Betrieb sind nicht garantiert. Die Haftung ist im gesetzlich zulässigen Umfang begrenzt."
+    ],
+    "about": [
+      "ClockDodo bietet kostenlose Werkzeuge für Zeitabfragen, Planung und Konzentration. Die Hauptuhr verwendet die Zeitzone des Geräts.",
+      "Alarme und Einstellungen werden im Browser gespeichert. Die Anleitungen erklären Funktion und Grenzen."
+    ],
+    "contact": "Senden Sie Fehlerberichte, Vorschläge oder Datenschutzanfragen per E-Mail. Geben Sie nur die für eine Antwort nötigen Informationen an.",
+    "guides": [
+      "Die Uhr zeigt die Gerätezeit. Prüfen Sie bei Abweichungen Systemdatum, Zeitzone und automatische Zeitsynchronisierung. Vergleichen Sie dieselbe Zeitzone mit einer offiziellen Zeitquelle. Sekundenanzeige misst keine Genauigkeit.",
+      "Ein Anruf am 15. Januar 2026 um 9 Uhr in Seoul ist in New York am 14. Januar um 19 Uhr. Am 15. Juli ist es dort am Vortag 20 Uhr. Verwenden Sie das tatsächliche Datum und geben Sie beide Daten an. Bei Zeitumstellungen können Ortszeiten doppelt vorkommen oder fehlen.",
+      "Lassen Sie den Tab offen, prüfen Sie den Ton und testen Sie einen kurzen Alarm. Ruhezustand oder angehaltene Tabs können Hinweise verzögern. Stellen Sie für wichtige Termine zusätzlich einen Systemalarm."
+    ]
+  },
+  "hi": {
+    "labels": [
+      "मुखपृष्ठ",
+      "हमारे बारे में",
+      "उपयोग मार्गदर्शिका",
+      "गोपनीयता नीति",
+      "उपयोग की शर्तें",
+      "संपर्क",
+      "संचालक",
+      "ब्राउज़र में संग्रहण",
+      "विज्ञापन और कुकीज़",
+      "भंडारण और हटाना",
+      "नीति में बदलाव",
+      "सेवा का उपयोग",
+      "समय और सूचनाएँ",
+      "स्वीकार्य उपयोग",
+      "अधिकार और दायित्व",
+      "प्रश्न",
+      "ब्राउज़र घड़ी की सटीकता",
+      "समय क्षेत्र और डेलाइट सेविंग",
+      "ब्राउज़र अलार्म और टाइमर",
+      "चरण",
+      "ध्यान दें"
+    ],
+    "privacy": [
+      "ClockDodo साइट की सुविधाओं के लिए आवश्यक जानकारी संसाधित करता है और यहाँ विज्ञापन डेटा का उपयोग बताता है।",
+      "भाषा, पसंदीदा टूल, अलार्म, शहर, घड़ी का प्रदर्शन और टाइमर सेटिंग ब्राउज़र के localStorage में रखी जा सकती हैं। ये सेटिंग ClockDodo सर्वर को नहीं भेजी जातीं।",
+      "Google AdSense या अन्य विज्ञापन चालू होने पर Google और उसके साझेदार इस या अन्य साइटों की यात्राओं के आधार पर कुकी या समान तकनीक इस्तेमाल कर सकते हैं। नीचे विज्ञापन तकनीक और सेटिंग के लिंक देखें। जहाँ लागू हो वहाँ सहमति आवश्यक है।",
+      "स्थानीय सेटिंग हटाने के लिए ब्राउज़र में साइट का डेटा साफ करें। तीसरे पक्ष के विज्ञापन या विश्लेषण चालू होने पर उनकी भंडारण नीतियाँ भी लागू हो सकती हैं।",
+      "सुविधाएँ, विज्ञापन या लागू आवश्यकताएँ बदलने पर हम यह नीति अद्यतन करते हैं। बाहरी साइटों की अपनी नीतियाँ हैं।"
+    ],
+    "terms": [
+      "ClockDodo दैनिक उपयोग के लिए ऑनलाइन घड़ियाँ, अलार्म, टाइमर, स्टॉपवॉच और विश्व घड़ियाँ देता है। सुविधाएँ बदल सकती हैं।",
+      "समय डिवाइस और ब्राउज़र के समय क्षेत्र पर निर्भर है। सूचनाओं के लिए पृष्ठ खुला होना चाहिए और वे देर से आ सकती हैं। सुरक्षा, चिकित्सा, परिवहन या महत्वपूर्ण काम के लिए केवल इन पर निर्भर न रहें।",
+      "सेवा में बाधा न डालें और दूसरों के अधिकारों का उल्लंघन न करें।",
+      "अन्यथा बताए जाने पर छोड़कर मौलिक डिज़ाइन और सामग्री संचालक की है। निरंतर उपलब्धता या त्रुटिरहित संचालन की गारंटी नहीं है। दायित्व कानून द्वारा अनुमत सीमा तक सीमित है।"
+    ],
+    "about": [
+      "ClockDodo समय देखने, योजना बनाने और ध्यान केंद्रित करने के लिए निःशुल्क टूल देता है। मुख्य घड़ी डिवाइस का समय क्षेत्र उपयोग करती है।",
+      "अलार्म और सेटिंग ब्राउज़र में रहती हैं। मार्गदर्शिका उनके काम और सीमाएँ बताती है।"
+    ],
+    "contact": "त्रुटि, सुझाव या गोपनीयता अनुरोध ईमेल से भेजें। जवाब के लिए आवश्यक जानकारी ही दें।",
+    "guides": [
+      "घड़ी डिवाइस का समय दिखाती है। गलत लगे तो सिस्टम की तारीख, समय क्षेत्र और स्वचालित समय समन्वयन जाँचें। उसी क्षेत्र का समय आधिकारिक स्रोत से मिलाएँ। सेकंड दिखाना सटीकता का माप नहीं है।",
+      "15 जनवरी 2026 को सियोल में सुबह 9 बजे की कॉल न्यूयॉर्क में 14 जनवरी शाम 7 बजे है। 15 जुलाई को यह पिछले दिन शाम 8 बजे है। वास्तविक तारीख बदलकर देखें और निमंत्रण में दोनों तारीखें लिखें। समय बदलने पर स्थानीय समय दो बार आ सकता है या नहीं भी आ सकता।",
+      "टैब खुला रखें, आवाज जाँचें और छोटा परीक्षण अलार्म लगाएँ। स्लीप या रुका हुआ टैब सूचना देर से दे सकता है। महत्वपूर्ण समय के लिए सिस्टम अलार्म भी लगाएँ।"
+    ]
+  },
+  "ru": {
+    "labels": [
+      "Главная",
+      "О сайте",
+      "Руководство",
+      "Политика конфиденциальности",
+      "Условия использования",
+      "Контакты",
+      "Оператор",
+      "Хранение в браузере",
+      "Реклама и файлы cookie",
+      "Хранение и удаление",
+      "Изменения политики",
+      "Использование сервиса",
+      "Время и уведомления",
+      "Допустимое использование",
+      "Права и ответственность",
+      "Вопросы",
+      "Точность часов браузера",
+      "Часовые пояса и летнее время",
+      "Будильники и таймеры браузера",
+      "Шаги",
+      "Важно"
+    ],
+    "privacy": [
+      "ClockDodo обрабатывает сведения, необходимые для функций сайта, и объясняет здесь использование рекламных данных.",
+      "Язык, избранное, будильники, города, вид часов и настройки таймеров могут храниться в localStorage браузера. Эти настройки не отправляются на сервер ClockDodo.",
+      "При включении рекламы Google AdSense или других поставщиков Google и партнёры могут использовать cookie и похожие технологии на основе посещений этого и других сайтов. См. ссылки на рекламные технологии и настройки. В применимых случаях требуется согласие.",
+      "Удалите данные сайта в браузере, чтобы стереть локальные настройки. При включении сторонней рекламы или аналитики могут действовать правила хранения поставщика.",
+      "Мы обновляем политику при изменении функций, рекламы или требований. У внешних сайтов свои правила."
+    ],
+    "terms": [
+      "ClockDodo предоставляет часы, будильники, таймеры, секундомеры и мировые часы для повседневного использования. Функции могут меняться.",
+      "Время зависит от устройства и данных часовых поясов браузера. Уведомления требуют открытой страницы и могут задерживаться. Не полагайтесь только на них для безопасности, медицины, транспорта или критической работы.",
+      "Не мешайте работе сервиса и не нарушайте права других.",
+      "Если не указано иное, оригинальный дизайн и материалы принадлежат оператору. Непрерывная работа и отсутствие ошибок не гарантируются. Ответственность ограничена в пределах закона."
+    ],
+    "about": [
+      "ClockDodo предоставляет бесплатные инструменты для проверки времени, планирования и сосредоточения. Главные часы используют часовой пояс устройства.",
+      "Будильники и настройки хранятся в браузере. Руководства объясняют работу и ограничения."
+    ],
+    "contact": "Отправляйте сообщения об ошибках, предложения и запросы о конфиденциальности по почте. Укажите только данные, необходимые для ответа.",
+    "guides": [
+      "Часы показывают время устройства. При расхождении проверьте системную дату, часовой пояс и автоматическую синхронизацию. Сравните один и тот же пояс с официальным источником. Показ секунд не измеряет точность.",
+      "Звонок в Сеуле 15 января 2026 года в 09:00 соответствует 19:00 14 января в Нью-Йорке. 15 июля это 20:00 предыдущего дня. Укажите в приглашении обе даты и используйте фактическую дату. При переводе часов местное время может повториться или отсутствовать.",
+      "Оставьте вкладку открытой, проверьте звук и испытайте короткий будильник. Сон устройства или остановка вкладки может задержать уведомление. Для важных дел настройте также системный будильник."
+    ]
+  },
+  "cs": {
+    "labels": [
+      "Domů",
+      "O webu",
+      "Uživatelská příručka",
+      "Ochrana soukromí",
+      "Podmínky použití",
+      "Kontakt",
+      "Provozovatel",
+      "Úložiště prohlížeče",
+      "Reklamy a cookies",
+      "Uchování a smazání",
+      "Změny zásad",
+      "Používání služby",
+      "Čas a upozornění",
+      "Povolené použití",
+      "Práva a odpovědnost",
+      "Dotazy",
+      "Přesnost hodin v prohlížeči",
+      "Časová pásma a letní čas",
+      "Budíky a časovače v prohlížeči",
+      "Postup",
+      "Upozornění"
+    ],
+    "privacy": [
+      "ClockDodo zpracovává údaje potřebné pro funkce webu a zde vysvětluje využití reklamních údajů.",
+      "Jazyk, oblíbené nástroje, budíky, města, vzhled hodin a nastavení časovačů mohou být uloženy v localStorage prohlížeče. Tato nastavení se neodesílají na server ClockDodo.",
+      "Při zapnutí reklam Google AdSense nebo jiných stran mohou Google a partneři používat cookies či podobné technologie podle návštěv tohoto a dalších webů. Viz odkazy na reklamní technologie a nastavení. Kde je to nutné, vyžaduje se souhlas.",
+      "Místní nastavení odstraníte vymazáním dat webu v prohlížeči. Při zapnutí reklamy či analytiky třetích stran mohou platit jejich pravidla uchování.",
+      "Zásady aktualizujeme při změnách funkcí, reklamy nebo požadavků. Externí weby mají vlastní zásady."
+    ],
+    "terms": [
+      "ClockDodo nabízí hodiny, budíky, časovače, stopky a světové hodiny pro běžné použití. Funkce se mohou měnit.",
+      "Čas závisí na zařízení a datech časových pásem v prohlížeči. Upozornění vyžadují otevřenou stránku a mohou se zpozdit. Pro bezpečnost, zdravotnictví, dopravu či kritickou práci na ně nespoléhejte výhradně.",
+      "Nenarušujte službu a neporušujte práva ostatních.",
+      "Není-li uvedeno jinak, původní design a obsah patří provozovateli. Nepřetržitá dostupnost ani bezchybnost nejsou zaručeny. Odpovědnost je omezena v rozsahu povoleném zákonem."
+    ],
+    "about": [
+      "ClockDodo nabízí bezplatné nástroje pro zjištění času, plánování a soustředění. Hlavní hodiny používají pásmo zařízení.",
+      "Budíky a nastavení se ukládají v prohlížeči. Příručky vysvětlují fungování a omezení."
+    ],
+    "contact": "Chyby, návrhy a žádosti o soukromí posílejte e-mailem. Uveďte jen údaje potřebné k odpovědi.",
+    "guides": [
+      "Hodiny zobrazují čas zařízení. Při odchylce zkontrolujte datum, pásmo a automatickou synchronizaci systému. Porovnejte stejné pásmo s oficiálním zdrojem. Zobrazení sekund neměří přesnost.",
+      "Hovor 15. ledna 2026 v 9:00 v Soulu odpovídá 14. ledna v 19:00 v New Yorku. Dne 15. července je to 20:00 předchozího dne. Převádějte skutečné datum a do pozvánky napište obě data. Při změně času může místní čas nastat dvakrát nebo vůbec.",
+      "Nechte kartu otevřenou, zkontrolujte zvuk a vyzkoušejte krátký budík. Spánek zařízení či pozastavená karta mohou upozornění zpozdit. Pro důležité termíny nastavte i systémový budík."
+    ]
+  }
+}

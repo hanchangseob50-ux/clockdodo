@@ -1,0 +1,172 @@
+{
+  "en": [
+    [
+      "Open your device’s date and time settings.",
+      "Check the time zone and automatic synchronization.",
+      "Compare the same instant and zone with an official time source."
+    ],
+    [
+      "Open the time-zone converter and enter the source date and time.",
+      "Select Seoul and New York, then convert. Repeat for July 15.",
+      "Read both dates and check UTC if the source time occurs twice."
+    ],
+    [
+      "Set an alarm two minutes ahead and leave the tab open.",
+      "Check device volume and wait for the test alert.",
+      "For an important appointment, also set a system alarm."
+    ]
+  ],
+  "ja": [
+    [
+      "端末の日時設定を開きます。",
+      "時間帯と自動時刻同期を確認します。",
+      "同じ時刻と時間帯を公式の時刻情報と比較します。"
+    ],
+    [
+      "タイムゾーン変換で出発地の日時を入力します。",
+      "ソウルとニューヨークを選択して変換し、7月15日でも試します。",
+      "両方の日付を確認し、時刻が重複する場合はUTCを確認します。"
+    ],
+    [
+      "2分後のアラームを設定し、タブを開いたままにします。",
+      "端末の音量を確認して通知を待ちます。",
+      "重要な予定には端末のアラームも設定します。"
+    ]
+  ],
+  "zh": [
+    [
+      "打开设备的日期和时间设置。",
+      "检查时区和自动时间同步。",
+      "与官方时间源比较同一时刻和时区。"
+    ],
+    [
+      "打开时区转换器，输入出发地日期和时间。",
+      "选择首尔和纽约进行转换，再尝试 7 月 15 日。",
+      "查看两地日期，若当地时间重复出现则检查 UTC。"
+    ],
+    [
+      "设置两分钟后的闹钟并保持标签页打开。",
+      "检查设备音量并等待测试提醒。",
+      "重要事项请同时设置系统闹钟。"
+    ]
+  ],
+  "es": [
+    [
+      "Abre los ajustes de fecha y hora del dispositivo.",
+      "Comprueba la zona y la sincronización automática.",
+      "Compara el mismo instante y zona con una fuente oficial."
+    ],
+    [
+      "Abre el conversor e introduce la fecha y hora de origen.",
+      "Selecciona Seúl y Nueva York, convierte y repite para el 15 de julio.",
+      "Revisa ambas fechas y consulta UTC si la hora se repite."
+    ],
+    [
+      "Programa una alarma dentro de dos minutos y deja la pestaña abierta.",
+      "Comprueba el volumen y espera el aviso de prueba.",
+      "Para citas importantes, configura también una alarma del sistema."
+    ]
+  ],
+  "fr": [
+    [
+      "Ouvrez les réglages de date et d’heure de l’appareil.",
+      "Vérifiez le fuseau et la synchronisation automatique.",
+      "Comparez le même instant et fuseau avec une source officielle."
+    ],
+    [
+      "Ouvrez le convertisseur et saisissez la date et l’heure de départ.",
+      "Choisissez Séoul et New York, convertissez puis répétez pour le 15 juillet.",
+      "Vérifiez les deux dates et l’UTC si l’heure se répète."
+    ],
+    [
+      "Réglez une alarme dans deux minutes et gardez l’onglet ouvert.",
+      "Vérifiez le volume et attendez le signal de test.",
+      "Pour un rendez-vous important, réglez aussi une alarme système."
+    ]
+  ],
+  "pt-br": [
+    [
+      "Abra as configurações de data e hora do dispositivo.",
+      "Confira o fuso e a sincronização automática.",
+      "Compare o mesmo instante e fuso com uma fonte oficial."
+    ],
+    [
+      "Abra o conversor e informe a data e hora de origem.",
+      "Escolha Seul e Nova York, converta e repita para 15 de julho.",
+      "Confira as duas datas e o UTC se o horário se repetir."
+    ],
+    [
+      "Programe um alarme para daqui a dois minutos e mantenha a aba aberta.",
+      "Confira o volume e aguarde o aviso de teste.",
+      "Para compromissos importantes, configure também um alarme do sistema."
+    ]
+  ],
+  "de": [
+    [
+      "Öffnen Sie die Datums- und Zeiteinstellungen des Geräts.",
+      "Prüfen Sie Zeitzone und automatische Synchronisierung.",
+      "Vergleichen Sie denselben Zeitpunkt und dieselbe Zone mit einer offiziellen Quelle."
+    ],
+    [
+      "Öffnen Sie den Umrechner und geben Sie Ausgangsdatum und Uhrzeit ein.",
+      "Wählen Sie Seoul und New York, rechnen Sie um und wiederholen Sie dies für den 15. Juli.",
+      "Prüfen Sie beide Daten und bei doppelter Ortszeit die UTC-Zeiten."
+    ],
+    [
+      "Stellen Sie einen Alarm in zwei Minuten und lassen Sie den Tab geöffnet.",
+      "Prüfen Sie die Lautstärke und warten Sie auf das Testsignal.",
+      "Richten Sie für wichtige Termine zusätzlich einen Systemalarm ein."
+    ]
+  ],
+  "hi": [
+    [
+      "डिवाइस की तारीख और समय सेटिंग खोलें।",
+      "समय क्षेत्र और स्वचालित समन्वयन जाँचें।",
+      "उसी समय और क्षेत्र को आधिकारिक स्रोत से मिलाएँ।"
+    ],
+    [
+      "समय क्षेत्र परिवर्तक खोलकर प्रस्थान की तारीख और समय दर्ज करें।",
+      "सियोल और न्यूयॉर्क चुनकर बदलें और 15 जुलाई के लिए दोहराएँ।",
+      "दोनों तारीखें देखें और समय दो बार आने पर UTC जाँचें।"
+    ],
+    [
+      "दो मिनट बाद का अलार्म लगाएँ और टैब खुला रखें।",
+      "आवाज जाँचकर परीक्षण सूचना की प्रतीक्षा करें।",
+      "महत्वपूर्ण समय के लिए सिस्टम अलार्म भी लगाएँ।"
+    ]
+  ],
+  "ru": [
+    [
+      "Откройте настройки даты и времени устройства.",
+      "Проверьте часовой пояс и автоматическую синхронизацию.",
+      "Сравните тот же момент и пояс с официальным источником."
+    ],
+    [
+      "Откройте конвертер и введите исходную дату и время.",
+      "Выберите Сеул и Нью-Йорк, выполните перевод и повторите для 15 июля.",
+      "Проверьте обе даты и время UTC при повторении местного времени."
+    ],
+    [
+      "Установите будильник на две минуты вперёд и оставьте вкладку открытой.",
+      "Проверьте громкость и дождитесь тестового сигнала.",
+      "Для важных событий настройте также системный будильник."
+    ]
+  ],
+  "cs": [
+    [
+      "Otevřete nastavení data a času zařízení.",
+      "Zkontrolujte pásmo a automatickou synchronizaci.",
+      "Porovnejte stejný okamžik a pásmo s oficiálním zdrojem."
+    ],
+    [
+      "Otevřete převodník a zadejte výchozí datum a čas.",
+      "Vyberte Soul a New York, převeďte čas a zopakujte pro 15. července.",
+      "Zkontrolujte obě data a při opakování místního času také UTC."
+    ],
+    [
+      "Nastavte budík za dvě minuty a nechte kartu otevřenou.",
+      "Zkontrolujte hlasitost a počkejte na zkušební upozornění.",
+      "Pro důležité termíny nastavte i systémový budík."
+    ]
+  ]
+}

@@ -35,3 +35,5 @@ for (const code of Object.keys(languageNames)) {
   const target = homePath(code);
   fs.writeFileSync(path.join(output, 'index.html'), `<!doctype html><html><head><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=${target}"><link rel="canonical" href="https://clockdodo.com${target}"></head><body><a href="${target}">Continue</a></body></html>`);
 }
+
+require('./build-localized-content.js');

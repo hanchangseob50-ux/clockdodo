@@ -237,8 +237,25 @@ function translateCzech(value) {
   return value;
 }
 const portugueseNames = new Map([["스페인", "Espanha"], ["마드리드", "Madri"], ["독일", "Alemanha"], ["베를린", "Berlim"], ["인도", "Índia"], ["뉴델리", "Nova Délhi"], ["러시아", "Rússia"], ["모스크바", "Moscou"], ["체코", "Tchéquia"], ["프라하", "Praga"], ["중국", "China"], ["베이징", "Pequim"], ["서울", "Seul"], ["대한민국", "Coreia do Sul"], ["도쿄", "Tóquio"], ["일본", "Japão"], ["싱가포르", "Singapura"], ["아랍에미리트", "Emirados Árabes Unidos"], ["두바이", "Dubai"], ["영국", "Reino Unido"], ["런던", "Londres"], ["미국", "Estados Unidos"], ["뉴욕", "Nova York"], ["프랑스", "França"], ["파리", "Paris"], ["브라질", "Brasil"], ["상파울루", "São Paulo"], ["호주", "Austrália"], ["시드니", "Sydney"], ["홍콩", "Hong Kong"], ["태국", "Tailândia"], ["방콕", "Bangkok"], ["미국 서부", "Costa Oeste dos EUA"], ["로스앤젤레스", "Los Angeles"]]);
-function translate(value, siteLang){if(typeof value!=='string')return value;if(siteLang==='pt'){for(const [source,target] of portugueseNames)value=value.split(source).join(target)}if(siteLang==='cs')return translateCzech(value);const exact=exactLabels.get(value)?.[siteLang];if(exact)return exact;let out=value;for(const key of phraseKeys){const translated=extraTranslations[key]?.[siteLang]||phrases[key][siteLang]||(siteLang!=='ko'?phrases[key].en:null);if(translated)out=out.split(key).join(translated)}return out}
+function legacyTranslate(value, siteLang){if(typeof value!=='string')return value;if(siteLang==='pt'){for(const [source,target] of portugueseNames)value=value.split(source).join(target)}if(siteLang==='cs')return translateCzech(value);const exact=exactLabels.get(value)?.[siteLang];if(exact)return exact;let out=value;for(const key of phraseKeys){const translated=extraTranslations[key]?.[siteLang]||phrases[key][siteLang]||(siteLang!=='ko'?phrases[key].en:null);if(translated)out=out.split(key).join(translated)}return out}
 const dateDescriptions = {"ko":"오늘부터 선택한 목표일까지 남은 일수를 확인하세요. 여행, 시험, 기념일을 준비할 때 사용할 수 있습니다.","en":"See how many calendar days remain from today to a selected date. Use it to plan a trip, exam, or anniversary.","ja":"今日から選んだ日までの日数を確認できます。旅行や試験、記念日の準備に使えます。","zh":"查看从今天到所选日期还剩多少天，可用于规划旅行、考试或纪念日。","es":"Consulta los días que faltan desde hoy hasta una fecha elegida. Úsalo para preparar viajes, exámenes o aniversarios.","fr":"Voyez le nombre de jours entre aujourd’hui et la date choisie. Utile pour préparer un voyage, un examen ou un anniversaire.","pt":"Veja quantos dias faltam de hoje até a data escolhida. Use para planejar viagens, provas ou aniversários.","de":"Sehen Sie, wie viele Kalendertage von heute bis zum gewählten Datum verbleiben. Für Reisen, Prüfungen oder Jahrestage.","hi":"आज से चुनी गई तारीख तक बचे दिनों की संख्या देखें। यात्रा, परीक्षा या सालगिरह की योजना में उपयोग करें।","ru":"Узнайте число дней от сегодняшней даты до выбранной. Подходит для планирования поездки, экзамена или годовщины.","cs":"Zjistěte počet dní od dneška do vybraného data. Hodí se pro plánování cesty, zkoušky nebo výročí."};
+const supplemental = typeof module === 'object' && module.exports ? require('./localization-data.js') : root.clockDodoLocalizationData;
+const supplementalKeys = Object.keys(supplemental.rows).sort((a,b) => b.length - a.length);
+const decorativeAliases = {'시계와 시간 도구':'CLOCK & TIME TOOLS','현지 시각 /':'LOCAL TIME /','시간을 더 알차게':'A LITTLE MORE ON TIME','01 — 나만의 시간':'01 — MAKE TIME YOURS','01 / 확인':'01 / SEE','02 / 집중':'02 / FOCUS','03 / 연결':'03 / CONNECT','01 — 세계 시계':'01 — WORLD CLOCK','02 — 시간 도구':'02 — TIME TOOLS','공부 · 집중 · 일상':'STUDY · FOCUS · EVERYDAY'};
+function translate(value, siteLang) {
+  if (typeof value !== 'string' || siteLang === 'ko') return legacyTranslate(value, siteLang);
+  const index = supplemental.langs.indexOf(siteLang);
+  if (index < 0) return legacyTranslate(value, siteLang);
+  const exact = supplemental.rows[decorativeAliases[value] || value];
+  if (exact) return exact[index];
+  let result = legacyTranslate(value, siteLang);
+  if (/[가-힣]/.test(result)) {
+    for (const key of supplementalKeys) {
+      if (/[가-힣]/.test(key)) result = result.split(key).join(supplemental.rows[key][index]);
+    }
+  }
+  return result;
+}
 const locale = { languageNames, seoText, translate, dateDescriptions };
 if (typeof module === 'object' && module.exports) module.exports = locale;
 else root.clockDodoLocale = locale;
