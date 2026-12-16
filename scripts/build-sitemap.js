@@ -13,6 +13,16 @@ const toolSlugs = [
   'pomodoro-timer', 'date-countdown',
 ];
 const sitePages = ['about', 'guide', 'privacy', 'terms', 'contact'];
+const learnPages = [
+  ['/learn/', 'ko-KR', '/en/learn/'],
+  ['/en/learn/', 'en', '/learn/'],
+  ['/learn/clock-accuracy/', 'ko-KR', '/en/learn/clock-accuracy/'],
+  ['/en/learn/clock-accuracy/', 'en', '/learn/clock-accuracy/'],
+  ['/learn/time-zone-conversion/', 'ko-KR', '/en/learn/time-zone-conversion/'],
+  ['/en/learn/time-zone-conversion/', 'en', '/learn/time-zone-conversion/'],
+  ['/learn/browser-timers-and-alarms/', 'ko-KR', '/en/learn/browser-timers-and-alarms/'],
+  ['/en/learn/browser-timers-and-alarms/', 'en', '/learn/browser-timers-and-alarms/'],
+];
 const entries = [];
 
 function addEntry(route, language, alternates = new Map()) {
@@ -52,6 +62,14 @@ for (const slug of ['', ...toolSlugs]) {
 }
 
 for (const page of sitePages) addEntry('/' + page + '.html');
+for (const [route, language, translatedRoute] of learnPages) {
+  const alternates = new Map([
+    ['ko-KR', origin + (language === 'ko-KR' ? route : translatedRoute)],
+    ['en', origin + (language === 'en' ? route : translatedRoute)],
+    ['x-default', origin + (language === 'en' ? route : translatedRoute)],
+  ]);
+  addEntry(route, language, alternates);
+}
 
 fs.writeFileSync(path.join(root, 'sitemap.xml'), [
   '<?xml version="1.0" encoding="UTF-8"?>',
