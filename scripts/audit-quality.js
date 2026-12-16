@@ -14,6 +14,14 @@ for (const file of walk(root)) {
   const html = fs.readFileSync(file,'utf8');
   if (!html.includes('<html')) continue;
   count++;
+  const visible = html.replace(/<script\b[\s\S]*?<\/script>/gi,'').replace(/<style\b[\s\S]*?<\/style>/gi,'');
+  if (/>\s*(?:undefined|null|\[object Object\])\s*</.test(visible))
+    errors.push([path.relative(root,file),'Invalid rendered text']);
+  if (['learn/index.html','en/learn/index.html'].includes(path.relative(root,file).replace(/\\/g,'/'))) {
+    const cards = visible.match(/<a class="learn-card"[^>]*>[\s\S]*?<\/a>/g) || [];
+    if (cards.length !== 3 || cards.some(card => !/<h[23]>[^<]+<\/h[23]>/.test(card) || !/<p>[^<]+<\/p>/.test(card)))
+      errors.push([path.relative(root,file),'Learning cards need headings and descriptions']);
+  }
   for (const m of html.matchAll(/\b(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
     const url = m[1];
     if (url.startsWith('//')) continue;
@@ -23,7 +31,7 @@ for (const file of walk(root)) {
       errors.push([path.relative(root,file),url]);
   }
 }
-console.log('HTML pages:',count,'Missing local links:',errors.length);
+console.log('HTML pages:',count,'Quality errors:',errors.length);
 for (const [file,url] of errors.slice(0,35)) console.log(file,'→',url);
 if (errors.length) process.exitCode = 1;
 
