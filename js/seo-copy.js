@@ -1,4 +1,5 @@
 'use strict';
+const { dateDescriptions } = require('./locale.js');
 const featureSeoCopy = {
 ko: `<section class="seo-feature-copy" aria-labelledby="featureSeoTitle"><h2 id="featureSeoTitle">ClockDodo 시간 도구 안내</h2><article><h3>디지털 시계</h3><p>정확한 현재시간을 숫자로 확인할 수 있는 온라인 디지털 시계입니다. 초 단위 시각을 실시간으로 확인하고 편리하게 시간을 관리하세요.</p></article><article><h3>아날로그 시계</h3><p>시침, 분침, 초침으로 시간을 확인하는 온라인 아날로그 시계입니다. 브라우저에서 간편하게 현재시간을 확인하세요.</p></article><article><h3>플립 시계</h3><p>숫자가 넘어가는 플립 시계로 현재시간을 확인하세요. 감각적인 플립 클락 디자인으로 데스크톱과 모바일에서 이용할 수 있습니다.</p></article><article><h3>알람 시계</h3><p>온라인 알람 시계로 원하는 시간을 설정하고 알림을 받아보세요. 별도의 설치 없이 브라우저에서 간편하게 사용하는 무료 알람 시계입니다.</p></article><article><h3>카운트다운 타이머</h3><p>원하는 시간을 설정하고 남은 시간을 초 단위로 확인하세요. 공부, 운동, 요리, 업무 등 다양한 상황에서 사용할 수 있는 온라인 카운트다운 타이머입니다.</p></article><article><h3>스톱워치</h3><p>온라인 스톱워치로 경과 시간을 정확하게 측정하세요. 시작, 일시정지, 초기화 기능으로 운동과 공부 등 다양한 활동의 시간을 측정할 수 있습니다.</p></article><article><h3>세계시간</h3><p>세계 주요 도시의 현재시간을 실시간으로 확인하세요. 미국 뉴욕, 로스앤젤레스, 영국 런던, 일본 도쿄 등 여러 국가의 시간과 시차를 비교할 수 있습니다.</p></article><article><h3>뽀모도로 타이머</h3><p>뽀모도로 타이머로 집중 시간과 휴식 시간을 관리하세요. 공부, 업무, 자기계발을 위한 집중력 향상 시간 관리 도구를 무료로 이용하세요.</p></article><article><h3>날짜 계산기</h3><p>날짜 계산기로 두 날짜 사이의 일수를 확인하고 원하는 날짜의 차이를 간편하게 계산하세요. 기념일, 여행, 일정 관리에 활용할 수 있습니다.</p></article></section>`,
 en: `<section class="seo-feature-copy" aria-labelledby="featureSeoTitle"><h2 id="featureSeoTitle">ClockDodo Time Tools</h2><article><h3>Digital Clock</h3><p>Check the current time as precise numbers with an online digital clock. See the time to the second in real time and manage your schedule with ease.</p></article><article><h3>Analog Clock</h3><p>Check the time with the hour, minute, and second hands of an online analog clock. See the current time easily in your browser.</p></article><article><h3>Flip Clock</h3><p>Check the current time with a flip clock whose numbers turn smoothly. Its stylish flip-clock design works on desktop and mobile.</p></article><article><h3>Alarm Clock</h3><p>Set a time and receive an alert with an online alarm clock. Use this free alarm in your browser without installing anything.</p></article><article><h3>Countdown Timer</h3><p>Set a duration and check the remaining time to the second. This online countdown timer is useful for study, exercise, cooking, work, and more.</p></article><article><h3>Stopwatch</h3><p>Measure elapsed time accurately with an online stopwatch. Start, pause, and reset timing for exercise, study, and other activities.</p></article><article><h3>World Time</h3><p>Check the current time in major cities around the world. Compare New York, Los Angeles, London, Tokyo, and other time zones.</p></article><article><h3>Pomodoro Timer</h3><p>Manage focus and break periods with a Pomodoro timer. Use this free time-management tool for study, work, and personal development.</p></article><article><h3>Date Calculator</h3><p>Calculate the number of days between two dates and find date differences easily. Use it for anniversaries, trips, and schedule planning.</p></article></section>`,
@@ -21,6 +22,11 @@ const featureRoutes = [
   'countdown-timer', 'stopwatch-online', 'world-clock',
   'pomodoro-timer', 'date-countdown',
 ];
+function correctDateDescription(html, code) {
+  let index = 0;
+  return html.replace(/(<article><h3>[^<]+<\/h3><p>)[^<]*(<\/p><\/article>)/g, (match, start, end) =>
+    index++ === 8 ? start + dateDescriptions[code] + end : match);
+}
 function addFeatureLinks(html, code) {
   const home = '/' + (localeSlugs[code] || code) + '/';
   let index = 0;
@@ -31,7 +37,7 @@ function addFeatureLinks(html, code) {
   });
 }
 const localizedFeatureSeoCopy = Object.fromEntries(
-  Object.entries(featureSeoCopy).map(([code, html]) => [code, addFeatureLinks(html, code)]),
+  Object.entries(featureSeoCopy).map(([code, html]) => [code, addFeatureLinks(correctDateDescription(html, code), code)]),
 );
 module.exports = { featureSeoCopy: localizedFeatureSeoCopy };
 

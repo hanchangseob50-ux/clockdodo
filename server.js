@@ -79,7 +79,13 @@ function localizedHome(template, code) {
     .replace(new RegExp('href="/' + code + '/app/"', 'g'), 'href="' + canonical.replace(origin, '') + '"')
     .replace(/(id="toolGuideLinks"[^>]*>)([\s\S]*?)(<\/nav>)/,
       (_, start, links, end) => start + links.replaceAll('href="/', 'href="' + (code === 'ko' ? '/' : guidePrefix)) + end);
-  return head + body;
+  const guideLabels = code === 'ko' ? ['시간 가이드', '사용 가이드'] : ['Time guides', 'User guide'];
+  const guidePath = code === 'ko' ? '/learn/' : '/en/learn/';
+  const guideLinks = '<a class="hero-guide-link" href="' + guidePath + '">' + guideLabels[0] + '</a><a class="hero-guide-link hero-guide-manual" href="/guide.html">' + guideLabels[1] + '</a>';
+  const linkedBody = body
+    .replace(/(<div class="hero-copy">[\s\S]*?<\/p>)/, (_, intro) => intro + guideLinks)
+    .replace(/<div class="ad-slot" aria-label="[^"]*"><span>[^<]*<\/span><small>[^<]*<\/small><\/div>/g, '');
+  return head + linkedBody;
 }
 
 async function start() {
