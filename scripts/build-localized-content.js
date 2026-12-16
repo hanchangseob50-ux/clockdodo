@@ -46,7 +46,7 @@ function page(code, kind, title, body, summary = title) {
   return '<!doctype html><html lang="' + tags[code] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<title>' + esc(title) + ' | ClockDodo</title><meta name="description" content="' + esc(Array.from(summary).slice(0,160).join('')) + '">' +
     '<link rel="canonical" href="' + origin + contentPath(code,kind) + '">' + alternates(kind) +
-    '<link rel="stylesheet" href="/css/localized-content.css"></head><body><header>' + anchor(homePath(code),'ClockDodo') +
+    '<link rel="stylesheet" href="/css/localized-content.css?v=20261216-nav"></head><body><header>' + anchor(homePath(code),'ClockDodo') +
     '<nav>' + anchor(homePath(code),l[0]) + '</nav></header><main><h1>' + esc(title) + '</h1>' + body +
     languageNav(code,kind) + '</main>' + footer(code) + '</body></html>';
 }

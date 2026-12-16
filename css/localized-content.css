@@ -8,6 +8,10 @@ header>a{font-size:1.35rem;font-weight:750;text-decoration:none}
 main{padding-top:2.5rem;padding-bottom:3rem;min-height:55vh}
 footer{border-top:1px solid var(--line);border-bottom:0}
 nav{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.language-nav{gap:10px 12px;margin:28px 0}
+.language-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:6px 12px;border:1px solid #d5d9d0;border-radius:6px;background:#fffefa;color:#276244;text-decoration:none;line-height:1.4}
+.language-nav a:hover,.language-nav a:focus-visible{border-color:#276244;text-decoration:underline;outline-offset:3px}
+.language-nav a[aria-current="page"]{font-weight:700;background:#e8eee5;border-color:#a9b8aa}
 a{color:var(--accent);text-underline-offset:.2em}
 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;overflow-wrap:anywhere}
